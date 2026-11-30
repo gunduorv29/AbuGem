@@ -29,10 +29,11 @@ Abugem Logistics Co. (SL) Ltd is a Sierra Leone-based freight-forwarding and log
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
 ├── .gitignore
 ├── index.html
-├── manifest.json
-├── icon.svg
 ├── package.json
 ├── package-lock.json
 ├── vite.config.ts
@@ -41,6 +42,9 @@ Abugem Logistics Co. (SL) Ltd is a Sierra Leone-based freight-forwarding and log
 ├── tsconfig.json
 ├── tsconfig.app.json
 ├── tsconfig.node.json
+├── public/
+│   ├── icon.svg
+│   └── manifest.json
 └── src/
     ├── App.tsx
     ├── main.tsx
@@ -74,6 +78,18 @@ npm run preview
 ```
 
 The production output is written to `dist/`. Deploy the contents of `dist/` to a static host. Hash-based routes support direct navigation on hosts without SPA rewrite rules. Vite uses a relative base to support project-site paths such as GitHub Pages.
+
+## Deployment (GitHub Pages)
+
+The site must be published from the **build output**, never from the repository root. The root `index.html` is only a Vite entry template: it loads `/src/main.tsx`, a TypeScript file that browsers refuse to execute, so serving the repository root shows a blank page.
+
+`.github/workflows/deploy.yml` builds the project on every push to `main` and publishes `dist/` through GitHub Actions:
+
+1. Commit `package-lock.json`; the workflow runs `npm ci`, which requires a lockfile.
+2. In the repository, open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**. The default "Deploy from a branch → `main` / `/ (root)`" publishes the unbuilt source and renders a blank page.
+3. Push to `main` and follow the "Deploy to GitHub Pages" workflow run; the site is served from `https://<user>.github.io/AbuGem/`.
+
+`vite.config.ts` keeps `base: './'`, so the same `dist/` works from a project path or a custom domain. `manifest.json` and `icon.svg` live in `public/`, so they are copied to the site root verbatim and the manifest's relative icon path keeps resolving.
 
 ## Manual smoke checks
 
