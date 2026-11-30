@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { AlertTriangle, ArrowLeft, ArrowRight, CheckCircle, ExternalLink, HelpCircle, Info, MapPin, Truck, Users } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ArrowRight, ExternalLink, HelpCircle, Info, MapPin, Truck, Users } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useLocation } from 'react-router-dom';
 import type { NavigateTo } from '../App';

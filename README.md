@@ -29,14 +29,18 @@ Abugem Logistics Co. (SL) Ltd is a Sierra Leone-based freight-forwarding and log
 
 ```text
 .
+├── .gitignore
 ├── index.html
 ├── manifest.json
 ├── icon.svg
 ├── package.json
+├── package-lock.json
 ├── vite.config.ts
 ├── tailwind.config.js
 ├── postcss.config.cjs
 ├── tsconfig.json
+├── tsconfig.app.json
+├── tsconfig.node.json
 └── src/
     ├── App.tsx
     ├── main.tsx
